@@ -7,7 +7,6 @@ never affects the fixture's own features.
 After the final test, train the app model on ALL seasons (2010/11-2024/25):
     python -m src.predict train
 """
-import json
 import sys
 from pathlib import Path
 
@@ -21,7 +20,7 @@ from src.poisson import (estimate_rho, expected_goals, fit_poisson, outcome_prob
                          scoreline_grid, top_scorelines)
 
 APP_MODEL = Path("results/models/app_model.joblib")
-APP_META = Path("results/models/app_model.json")
+APP_META = Path("results/models/app_model.csv")
 XI = 0.0019
 
 
@@ -60,8 +59,10 @@ def train_app_model(model_name="LR", setup="D", params=None, path_probs="data/pr
     model = make_model(model_name, **(params or {})).fit(f[cols], f["label"])
     APP_MODEL.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, APP_MODEL)
-    APP_META.write_text(json.dumps({"model": model_name, "setup": setup, "params": params or {},
-                                    "trained_on": "2010/11-2024/25", "columns": cols}, indent=2))
+    params_text = " ".join(f"{k}={v}" for k, v in (params or {}).items())
+    pd.DataFrame({"key": ["model", "setup", "params", "trained_on", "columns"],
+                  "value": [model_name, setup, params_text, "2010/11-2024/25", " ".join(cols)]}
+                 ).to_csv(APP_META, index=False)
     print(f"saved {model_name} setup {setup} -> {APP_MODEL}")
     return model
 
@@ -69,7 +70,10 @@ def train_app_model(model_name="LR", setup="D", params=None, path_probs="data/pr
 def predict_fixture(home, away, m=None):
     m = m if m is not None else read_matches()
     row, grid, xg, rho = fixture_features(m, home, away)
-    meta = json.loads(APP_META.read_text()) if APP_META.exists() else None
+    meta = None
+    if APP_META.exists():
+        meta = pd.read_csv(APP_META, keep_default_na=False).set_index("key")["value"].to_dict()
+        meta["columns"] = meta["columns"].split()
     if meta and APP_MODEL.exists():
         model = joblib.load(APP_MODEL)
         probs = model.predict_proba(row[meta["columns"]])[0]
