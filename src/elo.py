@@ -1,6 +1,4 @@
 """Elo ratings. The PRE-match rating is the feature; ratings update only after it is recorded.
-
-Owner: Darareach
 """
 
 

@@ -1,7 +1,6 @@
 """ML models (Logistic Regression, Random Forest, XGBoost) for any setup.
 
 A setup is just a list of column names (see src/features.py SETUPS).
-Owner: Cheypol
 """
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -12,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 
 from src.evaluate import evaluate, split
 
-# small grids for week 3 tuning (choose by validation RPS)
+# hyperparameter grids (chosen by validation RPS)
 GRIDS = {
     "LR": [{"C": c} for c in (0.01, 0.1, 1, 10)],
     "RF": [{"max_depth": d, "min_samples_leaf": s} for d in (4, 6, 8, None) for s in (5, 20, 50)],
@@ -63,7 +62,7 @@ def tune(df, name, cols, grid=None):
 
 
 def final_test(df, name, cols, **params):
-    """RUN ONCE (end of week 3): retrain on train + val, score on test."""
+    """RUN ONCE: retrain on train + val, score on test."""
     train, val, test = split(df)
     model, P = fit_predict(name, pd.concat([train, val]), test, cols, **params)
     return model, P, evaluate(test.label, P)

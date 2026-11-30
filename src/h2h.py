@@ -5,8 +5,6 @@ From the HOME team's point of view, over the last `last_n` league meetings (eith
 k "imaginary" neutral meetings pull small samples toward 0.5.
     never met               -> 0.50
     met once, home team won -> (1 + 1.5) / 4 = 0.625   (not 1.0)
-
-Owner: Darareach
 """
 from collections import defaultdict, deque
 

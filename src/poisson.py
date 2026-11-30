@@ -8,8 +8,6 @@ than independent Poisson predicts. A correction factor tau with one parameter rh
 four low-score cells. We use a two-step fit: (1) Poisson regression with time decay gives the
 expected goals, (2) rho is chosen to maximise the (weighted) likelihood of the low scores
 in the training window. Turn it on with walk_forward_probs(..., dixon_coles=True).
-
-Owner: Chhoungkorng
 """
 from pathlib import Path
 

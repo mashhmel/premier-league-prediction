@@ -7,7 +7,6 @@ Run from the repo root:
 Win/draw/loss chances come from the best model (Logistic Regression, setup D) trained on all
 seasons; scorelines come from the Dixon-Coles model. Without a trained app model it falls
 back to Dixon-Coles for everything.
-Owner: Chhoungkorng
 """
 import sys
 from pathlib import Path

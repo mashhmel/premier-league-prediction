@@ -6,7 +6,6 @@ never affects the fixture's own features.
 
 After the final test, train the app model on ALL seasons (2010/11-2024/25):
     python -m src.predict train
-Owner: Chhoungkorng
 """
 import json
 import sys

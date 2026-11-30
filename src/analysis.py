@@ -1,7 +1,6 @@
 """Explaining the results: bootstrap ranges, charts and tables for the report and slides.
 
 Every plot_* function saves a PNG in results/figures/ (dpi 200) and returns the path.
-Owners: Cheypol (bootstrap, SHAP, confusion, calibration), Chhoungkorng (draws, Poisson example)
 """
 from pathlib import Path
 
@@ -154,7 +153,9 @@ def plot_draws(draw_table, fname="draw_analysis.png"):
     ax.set_xlabel("Elo gap between the teams", color=MUTED, fontsize=9)
     ax.set_ylabel("Share of matches", color=MUTED, fontsize=9)
     ax.set_title("Draws: how often they happen vs what the model expects", loc="left", fontsize=10, color=INK)
-    ax.legend(frameon=False, fontsize=8)
+    top = max(draw_table.actual_draw_rate.max(), draw_table.avg_predicted_draw.max())
+    ax.set_ylim(0, top * 1.35)                       # headroom so the legend never covers a bar
+    ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
     _style(ax)
     return _save(fig, fname)
 
@@ -245,14 +246,16 @@ def plot_home_advantage(m, fname="home_advantage.png"):
     x = np.arange(len(t))
     ax.plot(x, t["H"], color="#2a78d6", linewidth=2, marker="o", markersize=5, label="Home win rate")
     ax.plot(x, t["A"], color="#eb6834", linewidth=2, marker="o", markersize=5, label="Away win rate")
+    top = max(t["H"].max(), t["A"].max())
     if "2021" in t.index:
         i = list(t.index).index("2021")
-        ax.annotate("2020/21: no crowds", (i, t["H"].iloc[i]), xytext=(0, -26), textcoords="offset points",
-                    ha="center", fontsize=8, color=MUTED, arrowprops=dict(arrowstyle="-", color=GREY))
+        ax.axvspan(i - 0.4, i + 0.4, color="#ededE8", zorder=0)      # shaded band behind the lines
+        ax.text(i, top + 0.035, "2020/21\nno crowds", ha="center", va="bottom", fontsize=8, color=MUTED)
+    ax.set_ylim(min(t["H"].min(), t["A"].min()) - 0.03, top + 0.10)
     ax.set_xticks(x, [f"{s[:2]}/{s[2:]}" for s in t.index], fontsize=7, rotation=45)
     ax.set_ylabel("Share of matches", color=MUTED, fontsize=9)
     ax.set_title("Home advantage by season", loc="left", fontsize=10, color=INK)
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
     _style(ax)
     return _save(fig, fname), t
 

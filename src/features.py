@@ -5,7 +5,6 @@ Run from the repo root (after src.load_data):
 Output: data/processed/features.csv
 
 Every rolling feature uses shift(1) = "only matches BEFORE this one". That is what stops leakage.
-Owners: Darareach (form, venue form, h2h, elo), Lyzing (rest days, shots), Cheypol (setup A stats)
 """
 from pathlib import Path
 
@@ -26,7 +25,7 @@ def _both(cols):
     return [f"{p}_{c}" for c in cols for p in ("home", "away", "diff")]
 
 
-# ---- Setups (Section 6.4 of the gameplan) ---------------------------------------------
+# ---- Feature setups A-D -----------------------------------------------------------------
 SETUP_A = _both(["ppg_season", "gf_season", "ga_season"])
 SETUP_B = SETUP_A + ["elo_home", "elo_away", "elo_diff"] + _both(
     ["form_pts5", "form_gf5", "form_ga5", "venue_pts5", "rest_days", "sot_ratio5"])

@@ -4,8 +4,6 @@ Run from the repo root:
     python -m src.load_data
 
 Output: data/processed/matches.csv  (one row per match, sorted by date)
-
-Owner: Lyzing
 """
 from pathlib import Path
 
@@ -71,7 +69,7 @@ def clean(raw):
 
 
 def sanity_check(m):
-    """Print the checks from the gameplan. Look at the output, don't just run it."""
+    """Print basic data checks: matches per season, teams per season, missing values."""
     per_season = m.groupby("season").size()
     bad = per_season[per_season != 380]
     print("matches per season (expect 380):", "all OK" if bad.empty else bad.to_dict())

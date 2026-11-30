@@ -8,3 +8,6 @@ venv/
 .streamlit/secrets.toml
 results/models/*.joblib
 !results/models/app_model.joblib
+
+# personal drafts (not part of the project)
+Claude outputs/

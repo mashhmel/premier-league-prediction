@@ -1,7 +1,6 @@
 """Splits, metrics and benchmarks.
 
 Label order is H=0, D=1, A=2 everywhere. Probability arrays are n x 3 in that order.
-Owner: Cheypol
 """
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score
@@ -10,7 +9,7 @@ WARMUP = ["0506", "0607", "0708", "0809", "0910"]       # never trained on
 TRAIN = ["1011", "1112", "1213", "1314", "1415", "1516",
          "1617", "1718", "1819", "1920", "2021", "2122"]
 VAL = ["2223"]
-TEST = ["2324", "2425"]                                 # touch ONCE, end of week 3
+TEST = ["2324", "2425"]                                 # used once, for the final test
 
 
 def split(df):
